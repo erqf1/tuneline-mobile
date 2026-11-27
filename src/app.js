@@ -888,10 +888,12 @@ async function main() {
       else if (!back()) App.minimizeApp();
     });
     // tuneline://connect?u=… aus der Fernbedienungs-Seite am PC
-    App.addListener('appUrlOpen', (e) => {
-      const m = /[?&]u=([^&]+)/.exec(e.url || '');
+    const openLink = (url) => {
+      const m = /[?&]u=([^&]+)/.exec(url || '');
       if (m) pcDialog(decodeURIComponent(m[1]));
-    });
+    };
+    App.addListener('appUrlOpen', (e) => openLink(e.url));
+    App.getLaunchUrl().then((r) => r && openLink(r.url)).catch(() => {});
   }
   window.__tm = { S, P, importBlobs, render, openNow, pcDialog };
 }
