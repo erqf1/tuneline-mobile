@@ -21,7 +21,9 @@ svg .f { fill: currentColor; stroke: none; }
 .icon-btn.on { color: var(--accent); }
 
 /* Inhalt */
-#content { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#content { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#content::-webkit-scrollbar, .now-queue::-webkit-scrollbar, .now-lyrics::-webkit-scrollbar { display: none; }
+.now-queue, .now-lyrics { scrollbar-width: none; }
 .page { padding: 4px 14px 24px; }
 h3 { margin: 22px 2px 8px; font-size: 18px; }
 .greet { font-size: 26px; margin: 8px 2px 14px; letter-spacing: -.02em; }
