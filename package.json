@@ -1,0 +1,37 @@
+{
+  "name": "tuneline-mobile",
+  "version": "1.0.0",
+  "description": "Tuneline für Android und iOS: deine Musik mit Bibliothek, Playlists, Songtexten und Übertragung vom PC.",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": {
+    "name": "erqf1",
+    "email": "erqf1@users.noreply.github.com"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev && python -m http.server 8790 --directory www",
+    "sync": "node build.mjs && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.3",
+    "@capacitor/ios": "^6.2.0",
+    "@capacitor/status-bar": "^6.0.2",
+    "@jofr/capacitor-media-session": "^4.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "esbuild": "^0.28.2",
+    "music-metadata": "^11.16.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erqf1/tuneline-mobile.git"
+  }
+}

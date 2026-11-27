@@ -1,0 +1,17 @@
+{
+  "appId": "win.mert.tuneline",
+  "appName": "Tuneline",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true
+    }
+  }
+}
