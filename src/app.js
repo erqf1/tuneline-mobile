@@ -215,7 +215,7 @@ function viewHome() {
   const box = h('div', { class: 'page' });
   if (!S.songs.length) return box.append(emptyState()), box;
   const hr = new Date().getHours();
-  box.append(h('h2', { class: 'greet', text: t(hr < 11 ? 'goodMorning' : hr < 18 ? 'goodDay' : 'goodEvening') }));
+  box.append(h('h2', { class: 'greet', text: t(hr >= 5 && hr < 11 ? 'goodMorning' : hr >= 11 && hr < 18 ? 'goodDay' : 'goodEvening') }));
   const recent = S.songs.filter((s) => s.lastPlayed).sort((a, b) => b.lastPlayed - a.lastPlayed);
   if (recent.length) box.append(h('div', { class: 'quick' }, recent.slice(0, 6).map((s) => h('button', { class: 'quick-item', onclick: () => play(recent.slice(0, 50).map((x) => x.id), recent.indexOf(s)) }, coverEl(s, 52), h('span', { class: 'name', text: titleOf(s) })))));
   const al = albums().sort((a, b) => b.added - a.added).slice(0, 12);
@@ -662,7 +662,7 @@ function updateNow() {
   root.querySelector('.now-lyrics').classList.toggle('hidden', tab !== 'lyrics');
   root.querySelector('.now-queue').classList.toggle('hidden', tab !== 'queue');
   if (tab === 'queue') {
-    const up = P.queue.slice(P.pos + 1, P.pos + 101);
+    const up = P.queue.slice(P.pos + 1, P.pos + 501);
     root.querySelector('.now-queue').replaceChildren(...(up.length ? up.map((id, i) => {
       const x = songOf(id);
       return h('div', { class: 'row', onclick: () => P.playUpcoming(P.pos + 1 + i) }, coverEl(x, 42), h('div', { class: 'tt' }, h('span', { class: 'name', text: titleOf(x) }), h('span', { class: 'sub', text: artistOf(x) })),
