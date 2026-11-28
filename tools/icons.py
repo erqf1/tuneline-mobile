@@ -96,7 +96,7 @@ for f in glob.glob(str(RES / '*' / 'splash.png')):
     w, h = Image.open(f).size
     splash(w, h).save(f)
 
-full(1024).convert('RGB').save(IOS / 'AppIcon.appiconset' / 'AppIcon-512@2x.png')
+full(1024, 0.86).convert('RGB').save(IOS / 'AppIcon.appiconset' / 'AppIcon-512@2x.png')
 for f in glob.glob(str(IOS / 'Splash.imageset' / '*.png')):
     splash(2732, 2732).save(f)
 print('fertig')
