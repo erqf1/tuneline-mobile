@@ -1,6 +1,6 @@
 {
   "name": "tuneline-mobile",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Tuneline für Android und iOS: deine Musik mit Bibliothek, Playlists, Songtexten und Übertragung vom PC.",
   "private": true,
   "license": "Apache-2.0",

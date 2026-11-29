@@ -889,6 +889,21 @@ async function main() {
     });
     // tuneline://connect?u=… aus der Fernbedienungs-Seite am PC
     const openLink = (url) => {
+      // tuneline://song?t=…&a=… von der Teilen-Seite: Song in der Bibliothek suchen
+      if (/^tuneline:\/\/song/i.test(url || '')) {
+        let q;
+        try {
+          q = new URL(url).searchParams;
+        } catch {
+          return;
+        }
+        const norm = (x) => String(x || '').toLowerCase().replace(/\s*[([].*?[)\]]\s*/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+        const nt = norm(q.get('t')), na = norm(q.get('a'));
+        const hit = S.songs.find((x) => norm(x.title) === nt && (!na || norm(x.artist) === na)) || S.songs.find((x) => norm(x.title) === nt);
+        if (hit) P.playList([hit.id], 0);
+        else toast(t('mShareMissing'));
+        return;
+      }
       const m = /[?&]u=([^&]+)/.exec(url || '');
       if (m) pcDialog(decodeURIComponent(m[1]));
     };
