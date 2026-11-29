@@ -898,7 +898,14 @@ async function main() {
           return;
         }
         const norm = (x) => String(x || '').toLowerCase().replace(/\s*[([].*?[)\]]\s*/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-        const nt = norm(q.get('t')), na = norm(q.get('a'));
+        const nt = norm(q.get('t')), na = norm(q.get('a')), nal = norm(q.get('al'));
+        if (q.get('k') === 'album' || !nt) {
+          // geteiltes Album: alle Songs des Albums nach Titelnummer
+          const tracks = S.songs.filter((x) => norm(x.album) === nal).sort((a, b) => (a.disc || 0) - (b.disc || 0) || (a.track || 0) - (b.track || 0));
+          if (tracks.length) P.playList(tracks.map((x) => x.id), 0);
+          else toast(t('mShareMissing'));
+          return;
+        }
         const hit = S.songs.find((x) => norm(x.title) === nt && (!na || norm(x.artist) === na)) || S.songs.find((x) => norm(x.title) === nt);
         if (hit) P.playList([hit.id], 0);
         else toast(t('mShareMissing'));
